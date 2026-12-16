@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { Check, Search, SlidersHorizontal, X } from "lucide-react";
 
 type Category = "Plomberie" | "Menuiserie" | "Électricité" | "Peinture" | "Climatisation";
 
@@ -22,6 +22,14 @@ const CATEGORIES: Category[] = [
   "Peinture",
   "Climatisation",
 ];
+
+const HASH_TO_CATEGORY: Record<string, Category> = {
+  plomberie: "Plomberie",
+  menuiserie: "Menuiserie",
+  electricite: "Électricité",
+  peinture: "Peinture",
+  climatisation: "Climatisation",
+};
 
 const SERVICES: ServiceItem[] = [
   {
@@ -69,6 +77,21 @@ const SERVICES: ServiceItem[] = [
 export default function ServicesContent() {
   const [search, setSearch] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<Category[]>([]);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  // Pré-sélectionne la catégorie si on arrive depuis un lien /services#<categorie>
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash.replace("#", "").toLowerCase();
+      const matched = HASH_TO_CATEGORY[hash];
+      if (matched) {
+        setSelectedCategories([matched]);
+      }
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
 
   const toggleCategory = (cat: Category) => {
     setSelectedCategories((prev) =>
@@ -79,7 +102,12 @@ export default function ServicesContent() {
   const resetFilters = () => {
     setSearch("");
     setSelectedCategories([]);
+    if (window.location.hash) {
+      window.history.replaceState(null, "", "/services");
+    }
   };
+
+  const activeFiltersCount = selectedCategories.length + (search.trim() ? 1 : 0);
 
   const filteredServices = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -96,16 +124,48 @@ export default function ServicesContent() {
   }, [search, selectedCategories]);
 
   return (
-    <div className="flex flex-col items-start gap-8 lg:flex-row">
+    <div className="flex flex-col items-start gap-6 lg:flex-row lg:gap-8">
+      {/* ── Barre de contrôle Mobile (< lg) ── */}
+      <div className="flex w-full items-center justify-between gap-3 lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileFiltersOpen((prev) => !prev)}
+          aria-expanded={mobileFiltersOpen}
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-[#d4dbcc] bg-[#f7f9f4] px-4 text-sm font-semibold text-[#334029]"
+        >
+          <SlidersHorizontal size={16} className="text-[#38619e]" />
+          <span>Filtres</span>
+          {activeFiltersCount > 0 && (
+            <span className="rounded-full bg-[#3e71b7] px-2 py-0.5 text-xs font-bold text-white">
+              {activeFiltersCount}
+            </span>
+          )}
+        </button>
+
+        {activeFiltersCount > 0 && (
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 px-3 text-sm font-semibold text-[#38619e]"
+          >
+            <X size={15} />
+            <span>Réinitialiser</span>
+          </button>
+        )}
+      </div>
+
       {/* ── Sidebar Filtres ── */}
-      <aside className="flex w-full shrink-0 flex-col gap-6 rounded-[20px] border border-[#d4dbcc] bg-[#f7f9f4] px-5 py-6 lg:w-[280px]">
-        {/* En-tête des filtres */}
+      <aside
+        className={`${
+          mobileFiltersOpen ? "flex" : "hidden"
+        } w-full shrink-0 flex-col gap-6 rounded-[20px] border border-[#d4dbcc] bg-[#f7f9f4] px-5 py-6 lg:flex lg:w-[280px]`}
+      >
         <div className="flex items-center justify-between leading-[1.4]">
           <h2 className="text-2xl font-bold text-[#334029]">Filtres</h2>
           <button
             type="button"
             onClick={resetFilters}
-            className="cursor-pointer text-[15px] font-semibold text-[#38619e] hover:underline"
+            className="min-h-[36px] cursor-pointer text-[15px] font-semibold text-[#38619e] hover:underline"
           >
             Réinitialiser
           </button>
@@ -119,14 +179,20 @@ export default function ServicesContent() {
           >
             Rechercher par nom
           </label>
-          <input
-            id="service-search"
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Nom du service…"
-            className="h-[52px] w-full rounded-[10px] border border-[#99a88c] bg-white px-3.5 text-[17px] text-[#334029] placeholder:text-[#5c6654] focus:border-[#3e71b7] focus:outline-none"
-          />
+          <div className="relative">
+            <Search
+              size={17}
+              className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#5c6654]"
+            />
+            <input
+              id="service-search"
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Nom du service…"
+              className="h-[52px] w-full rounded-[10px] border border-[#99a88c] bg-white pr-3.5 pl-10 text-[17px] text-[#334029] placeholder:text-[#5c6654] focus:border-[#3e71b7] focus:outline-none"
+            />
+          </div>
         </div>
 
         <div className="h-px w-full bg-[#d4dbcc]" />
@@ -140,7 +206,7 @@ export default function ServicesContent() {
               return (
                 <label
                   key={cat}
-                  className="flex h-12 cursor-pointer items-center gap-3 select-none"
+                  className="flex min-h-[48px] cursor-pointer items-center gap-3 select-none"
                 >
                   <input
                     type="checkbox"
@@ -167,7 +233,7 @@ export default function ServicesContent() {
 
       {/* ── Résultats ── */}
       <div className="flex w-full min-w-0 flex-1 flex-col gap-5">
-        <p className="text-[22px] leading-[1.4] font-semibold text-[#334029]">
+        <p className="text-lg leading-[1.4] font-semibold text-[#334029] sm:text-[22px]">
           {filteredServices.length}{" "}
           {filteredServices.length > 1 ? "services et réalisations" : "service et réalisation"}
         </p>
@@ -180,7 +246,7 @@ export default function ServicesContent() {
             <button
               type="button"
               onClick={resetFilters}
-              className="cursor-pointer font-semibold text-[#38619e] hover:underline"
+              className="min-h-[44px] cursor-pointer px-4 font-semibold text-[#38619e] hover:underline"
             >
               Réinitialiser les filtres
             </button>
@@ -192,7 +258,7 @@ export default function ServicesContent() {
                 key={item.id}
                 className="flex flex-col gap-4 rounded-[20px] bg-white p-[18px] shadow-[0px_6px_14px_0px_#4d66401f]"
               >
-                <h3 className="text-[24px] leading-[1.3] font-bold text-[#334029] sm:text-[26px]">
+                <h3 className="text-[22px] leading-[1.3] font-bold text-[#334029] sm:text-[26px]">
                   {item.title}
                 </h3>
 
@@ -206,13 +272,13 @@ export default function ServicesContent() {
                   />
                 </div>
 
-                <p className="flex-1 text-[17px] leading-[1.4] text-black sm:text-[18px]">
+                <p className="flex-1 text-[16px] leading-[1.4] text-black sm:text-[18px]">
                   {item.description}
                 </p>
 
                 <Link
                   href="/#contact"
-                  className="inline-flex h-[48px] items-center justify-center self-start rounded-[26px] bg-[#3e71b7] px-7 text-[18px] font-semibold text-white transition-colors hover:bg-[#315d99]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center self-start rounded-[26px] bg-[#3e71b7] px-7 text-[17px] font-semibold text-white transition-colors hover:bg-[#315d99] sm:w-auto sm:text-[18px]"
                 >
                   En savoir +
                 </Link>

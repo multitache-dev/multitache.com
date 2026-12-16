@@ -2,17 +2,26 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Logo from "components/ui/logo";
 import { Menu, X } from "lucide-react";
 
 const navigationItems = [
+  { href: "/", label: "Accueil" },
   { href: "/services", label: "Services & réalisations" },
-  { href: "#avis", label: "Avis" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#avis", label: "Avis" },
+  { href: "/#contact", label: "Contact" },
 ] as const;
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href === "/services") return pathname.startsWith("/services");
+    return false;
+  };
 
   return (
     <header className="relative z-30 w-full border-b border-[#cedec5] bg-[#dfead8] px-4 py-3 shadow-xs sm:px-8 lg:px-12">
@@ -24,17 +33,15 @@ export default function Header() {
 
         {/* Center Nav Links (Desktop) */}
         <nav className="hidden items-center space-x-1 text-sm font-medium text-[#1f3021] sm:space-x-2 md:flex">
-          <Link
-            href="/"
-            className="rounded-full bg-[#c9dbbf] px-4 py-1.5 font-semibold text-[#1f3021] shadow-2xs transition-colors"
-          >
-            Accueil
-          </Link>
           {navigationItems.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
-              className="rounded-full px-4 py-1.5 text-[#293d2c] transition-colors hover:bg-[#c9dbbf]/70"
+              className={`rounded-full px-4 py-1.5 transition-colors ${
+                isActive(href)
+                  ? "bg-[#c9dbbf] font-semibold text-[#1f3021] shadow-2xs"
+                  : "text-[#293d2c] hover:bg-[#c9dbbf]/70"
+              }`}
             >
               {label}
             </Link>

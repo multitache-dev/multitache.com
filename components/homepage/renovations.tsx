@@ -15,27 +15,27 @@ const renovationItems: RenovationCardProps[] = [
   {
     title: "PLOMBERIE",
     imageSrc: "/images/Pompe à chaleur + chauffe eau thermodynamique.jpg",
-    link: "#contact",
+    link: "/services#plomberie",
   },
   {
     title: "CLIMATISATION",
     imageSrc: "/images/Clim.jpg",
-    link: "#contact",
+    link: "/services#climatisation",
   },
   {
     title: "ÉLECTRICITÉ",
     imageSrc: "/images/Tableau 2.jpg",
-    link: "#contact",
+    link: "/services#electricite",
   },
   {
     title: "MENUISERIE",
     imageSrc: "/images/Porte fenêtre.jpg",
-    link: "#contact",
+    link: "/services#menuiserie",
   },
   {
     title: "PEINTURE & FINITION",
     imageSrc: "/images/Peinture.jpg",
-    link: "#contact",
+    link: "/services#peinture",
   },
 ];
 
