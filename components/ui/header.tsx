@@ -6,7 +6,7 @@ import Logo from "components/ui/logo";
 import { Menu, X } from "lucide-react";
 
 const navigationItems = [
-  { href: "#renovations", label: "Services & réalisations" },
+  { href: "/services", label: "Services & réalisations" },
   { href: "#avis", label: "Avis" },
   { href: "#contact", label: "Contact" },
 ] as const;
