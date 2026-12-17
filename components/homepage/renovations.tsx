@@ -1,96 +1,56 @@
-"use client";
+import { Popup } from "./actions";
 
-import React from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
-interface RenovationCardProps {
-  title: string;
-  imageSrc: string;
-  link: string;
-}
-
-const renovationItems: RenovationCardProps[] = [
-  {
-    title: "PLOMBERIE",
-    imageSrc: "/images/pompe-a-chaleur-chauffe-eau-thermodynamique.jpg",
-    link: "#contact",
-  },
-  {
-    title: "CLIMATISATION",
-    imageSrc: "/images/Clim.jpg",
-    link: "#contact",
-  },
-  {
-    title: "ÉLECTRICITÉ",
-    imageSrc: "/images/Tableau 2.jpg",
-    link: "#contact",
-  },
-  {
-    title: "MENUISERIE",
-    imageSrc: "/images/Porte fenêtre.jpg",
-    link: "#contact",
-  },
-  {
-    title: "PEINTURE & FINITION",
-    imageSrc: "/images/Peinture.jpg",
-    link: "#contact",
-  },
-];
+const trades = [
+  [
+    "Plomberie & salle de bains",
+    "Installation de sanitaires, rénovation de douches et reprise des réseaux d’eau.",
+    16.01,
+  ],
+  [
+    "Électricité & mise aux normes",
+    "Rénovation du tableau, des prises et des circuits électriques.",
+    38.71,
+  ],
+  [
+    "Peinture & finitions",
+    "Préparation des supports, peinture des murs, des plafonds et des boiseries.",
+    61.43,
+  ],
+  [
+    "Climatisation & pompe à chaleur",
+    "Pose et mise en service de climatiseurs réversibles et de pompes à chaleur.",
+    84.01,
+  ],
+] as const;
 
 export default function Renovations() {
   return (
-    <section id="renovations" className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 md:py-20">
-      {/* Header section */}
-      <div className="mb-10 sm:mb-12">
-        <h2 className="section-title mb-3 text-3xl font-extrabold tracking-tight text-[#1f3021] sm:text-4xl md:text-5xl">
-          Nos rénovations
-        </h2>
-        <p className="max-w-3xl text-sm text-[#3d5040] sm:text-base md:text-lg">
-          Cinq grands domaines de travaux. Choisissez le vôtre pour découvrir les prestations et les
-          chantiers déjà réalisés.
-        </p>
-      </div>
-
-      {/* 5 Cards Grid */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:gap-5">
-        {renovationItems.map((item, index) => (
-          <div
-            key={index}
-            className="group/card relative flex h-[360px] transform cursor-pointer flex-col justify-between overflow-hidden rounded-[24px] border border-green-500/10 p-5 shadow-[0_0_15px_rgba(34,197,94,0.08)] transition-all duration-300 ease-out hover:z-10 hover:scale-105 hover:shadow-[0_15px_30px_rgba(34,197,94,0.20)] sm:h-[400px]"
+    <section id="renovations" className="wrap py-16 lg:pt-[75px] lg:pb-[92px]">
+      <h2 className="headline">Nos rénovations</h2>
+      <p className="mt-2 max-w-[590px] text-[#616b54] md:text-lg">
+        Quatre grandes familles de travaux. Choisissez la vôtre pour découvrir les prestations et
+        les chantiers déjà réalisés.
+      </p>
+      <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {trades.map(([title, description, x], i) => (
+          <article
+            key={title}
+            className="photo mx-auto flex aspect-[3/4] w-full max-w-[340px] flex-col items-start justify-between rounded-[28px] px-4 pt-5 pb-3"
+            style={{
+              backgroundSize: i === 0 ? "574.67% 1551.52%" : "578.52% 1551.52%",
+              backgroundPosition: `${x}% 32.933%`,
+            }}
           >
-            {/* Background Image */}
-            <Image
-              src={item.imageSrc}
-              alt={item.title}
-              fill
-              className="object-cover object-center transition-transform duration-500 ease-out"
-            />
-
-            {/* Gradient for text readability */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-black/15 to-black/75" />
-
-            {/* Top Title */}
-            <div className="relative z-10 pt-1 text-center">
-              <h3 className="text-sm leading-snug font-bold tracking-wider text-white uppercase drop-shadow-md sm:text-base">
-                {item.title}
-              </h3>
-            </div>
-
-            {/* Bottom Button: En savoir + */}
-            <div className="relative z-10 flex justify-start">
-              <Link
-                href={item.link}
-                className="inline-flex items-center gap-2 rounded-full bg-[#316bb3] py-1 pr-3.5 pl-1.5 text-[11px] font-semibold text-white shadow-md transition-all group-hover:shadow-lg hover:bg-[#255894] sm:text-xs"
-              >
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#f1b82d] text-[#1f3021]">
-                  <ArrowRight size={11} strokeWidth={2.5} />
-                </span>
-                <span>En savoir +</span>
-              </Link>
-            </div>
-          </div>
+            <h3 className="w-full text-center text-lg font-bold text-white uppercase drop-shadow-md">
+              {title}
+            </h3>
+            <Popup title={title} label="➜ En savoir +" className="pill blue min-h-11 px-4 text-sm">
+              <p>{description}</p>
+              <a className="pill blue mt-5" href="#realisations">
+                Voir nos réalisations
+              </a>
+            </Popup>
+          </article>
         ))}
       </div>
     </section>
