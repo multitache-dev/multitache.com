@@ -13,7 +13,7 @@ test("l’accueil présente les métiers, l’équipe, les étapes et les chanti
     "Nos dernières réalisations",
     "Nous contacter",
   ]);
-  await expect(main.getByRole("link", { name: /En savoir/ })).toHaveCount(4);
+  await expect(main.getByRole("link", { name: /En savoir/ })).toHaveCount(5);
   await expect(main.locator('a[href^="#"]')).toHaveCount(0);
   await main.getByRole("link", { name: "Toutes nos réalisations" }).click();
   await expect(page).toHaveURL("/realisations");

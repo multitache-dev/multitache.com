@@ -3,12 +3,12 @@ import { Star } from "lucide-react";
 
 /**
  * Badge Avis Google — fixé en bas à droite, suit le scroll,
- * renvoie vers la section #avis au clic.
+ * renvoie vers la section /avis au clic.
  */
 export default function GoogleReviewsBadge() {
   return (
     <Link
-      href="#avis"
+      href="/avis"
       aria-label="Voir les avis Google"
       className={[
         /* Position fixe bas-gauche, au-dessus de tout */
