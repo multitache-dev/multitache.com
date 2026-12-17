@@ -15,12 +15,6 @@ importers:
       '@base-ui/react':
         specifier: 1.9.0
         version: 1.9.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@fontsource-variable/lora':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource-variable/outfit':
-        specifier: ^5.3.1
-        version: 5.3.1
       '@keystatic/core':
         specifier: 0.6.10
         version: 0.6.10(@keystar/ui@0.10.2(next@16.5.3(@babel/core@7.29.20)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
@@ -332,12 +326,6 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
-
-  '@fontsource-variable/lora@5.3.1':
-    resolution: {integrity: sha512-kXjw7bJFMe0PThUQpjXZM7L5kX032oawElrlALrzLUSae7nVD3h0UDxDPjJXU/Cq5ZllGt04lrlIuSLdwk+KfQ==}
-
-  '@fontsource-variable/outfit@5.3.1':
-    resolution: {integrity: sha512-o4c2iq5H9aqz5Rwq+JIG+HWDWms24n1FBPsAFp8r5a02iez7e6OYfv5bjpopzeDEhm+UC2k4azdkyMyFlLNfxg==}
 
   '@graphql-typed-document-node/core@3.3.0':
     resolution: {integrity: sha512-crK4T0JUWj6LdSnXeSRgjXk3oJ36YfeTkJSDDjCv/K7n6gW9Nb+hzfzMaaJLuR3rQNduQQY8LywKILaK0UmWVQ==}
@@ -3374,10 +3362,6 @@ snapshots:
       tabbable: 6.5.3
 
   '@floating-ui/utils@0.2.12': {}
-
-  '@fontsource-variable/lora@5.3.1': {}
-
-  '@fontsource-variable/outfit@5.3.1': {}
 
   '@graphql-typed-document-node/core@3.3.0(graphql@16.15.0)':
     dependencies:
