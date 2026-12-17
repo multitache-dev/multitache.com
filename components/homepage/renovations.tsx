@@ -14,7 +14,7 @@ interface RenovationCardProps {
 const renovationItems: RenovationCardProps[] = [
   {
     title: "PLOMBERIE",
-    imageSrc: "/images/Pompe à chaleur + chauffe eau thermodynamique.jpg",
+    imageSrc: "/images/pompe-a-chaleur-chauffe-eau-thermodynamique.jpg",
     link: "#contact",
   },
   {
