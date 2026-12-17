@@ -24,21 +24,27 @@
 
 ## Architecture du site
 
-Le site est **entièrement statique**, à l'exception du contenu éditable via l'interface d'administration Keystatic (`/keystatic`).
+Toutes les pages publiques sont précompilées par Next.js. Le layout partagé dans `app/(site)` impose un rendu statique. Les articles Markdoc sont générés uniquement pour les slugs connus au build.
 
-Les pages statiques sont des Server Components Next.js classiques. Les articles (collection `posts`) sont rédigés en Markdoc et gérés via Keystatic, qui fournit une interface d'édition visuelle.
+### Ajouter un service ou une réalisation
+
+1. Lancer `pnpm dev`, puis ouvrir [Keystatic](http://localhost:3000/keystatic).
+2. Choisir **Services** ou **Réalisations**, créer une fiche et renseigner le titre, la description et une icône ou une photo.
+3. Définir l’ordre d’affichage et enregistrer. Les plus petits nombres passent en premier, puis le slug départage les égalités. L’accueil reprend les quatre premiers services. Les exemples de chantiers proviennent encore de la maquette Figma. Les pages secondaires sont en attente de leur intégration.
+4. Versionner les modifications de `content/` et les photos de `public/realisations/`, puis reconstruire et redéployer le site.
+
+Keystatic écrit sur le disque local. Ses points d’entrée en `.ts` sont réservés au développement. Les pages de production utilisent l’extension `.tsx`.
 
 ## Arborescence
 
 ```
 multitache.com/
 ├── app/
-│   ├── layout.tsx              # Layout racine (police Geist)
-│   ├── page.tsx                # Page d'accueil
+│   ├── layout.tsx              # Layout racine
+│   ├── (site)/                 # Accueil, catalogues et autres pages publiques
 │   ├── styles.css              # Styles globaux (Tailwind)
 │   ├── reader.ts               # Reader Keystatic (accès aux collections)
-│   ├── [slug]/
-│   │   └── page.tsx            # Page dynamique d'un post (Markdoc → React)
+│   ├── catalogue.ts            # Lecture et tri des collections
 │   ├── api/
 │   │   └── keystatic/
 │   │       └── [...params]/
@@ -47,7 +53,9 @@ multitache.com/
 │       ├── layout.tsx          # Layout de l'admin Keystatic
 │       ├── keystatic.tsx       # Composant client Keystatic
 │       └── [[...params]]/      # Catch-all pour l'UI admin
+├── content/                    # Services et réalisations (YAML)
 ├── components/
+│   ├── catalogue/              # Cartes et grilles partagées
 │   └── ui/                     # Composants shadcn/ui (Button, Card, Sheet)
 ├── lib/
 │   └── utils.ts                # Utilitaires (cn, etc.)
