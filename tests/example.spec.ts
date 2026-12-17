@@ -1,33 +1,57 @@
 import { test, expect } from "@playwright/test";
 
-test("la page d’accueil présente MULTITÂCHE dans le Grésivaudan", async ({ page }) => {
+test("l’accueil présente les métiers, l’équipe, les étapes et les chantiers", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+  const main = page.getByRole("main");
+  await expect(main.getByRole("heading", { level: 1 })).toHaveAccessibleName(
     /MULTITÂCHE.*Grésivaudan/,
   );
+  await expect(main.getByRole("heading", { level: 2 })).toHaveText([
+    "Nos rénovations",
+    /Rénovez votre bien/,
+    "Comment ça marche ?",
+    "Nos dernières réalisations",
+    "Nous contacter",
+  ]);
+  await expect(main.getByRole("link", { name: /En savoir/ })).toHaveCount(4);
+  await expect(main.locator('a[href^="#"]')).toHaveCount(0);
+  await main.getByRole("link", { name: "Toutes nos réalisations" }).click();
+  await expect(page).toHaveURL("/realisations");
+  await expect(page.getByText("Cette page est en préparation.")).toBeVisible();
+  await page.getByRole("link", { name: "Retour à l’accueil" }).click();
+  await expect(page).toHaveURL("/");
 });
 
-test("le menu mobile permet de consulter un métier et ses réalisations", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
+test("les cartes et le menu mobile ouvrent des pages distinctes", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/");
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBe(320);
+  await page.getByRole("link", { name: /Plomberie.*En savoir/i }).click();
+  await expect(page).toHaveURL("/services");
   await page.getByRole("button", { name: "Ouvrir le menu" }).click();
-  await page.getByRole("link", { name: "Services & réalisations" }).click();
   await page
-    .getByRole("button", { name: /En savoir/ })
-    .first()
+    .getByRole("navigation", { name: "Navigation mobile" })
+    .getByRole("link", { name: "Bons plans" })
     .click();
-  const dialog = page.getByRole("dialog", { name: /Plomberie/i });
-  await expect(dialog).toBeVisible();
-  await dialog.getByRole("link", { name: "Voir nos réalisations" }).click();
-  await expect(dialog).toBeHidden();
-  await expect(page).toHaveURL(/#realisations$/);
+  await expect(page).toHaveURL("/bons-plans");
+  await expect(page.getByRole("dialog")).toBeHidden();
 });
-test("la demande de devis indique le mode d’envoi et se ferme au clavier", async ({ page }) => {
+
+test("le menu reprend les destinations de la maquette", async ({ page }) => {
+  await page.setViewportSize({ width: 1512, height: 900 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Demander un devis gratuit" }).click();
-  const dialog = page.getByRole("dialog", { name: "Demande de devis" });
-  await expect(dialog.getByLabel("Votre projet")).toBeEditable();
-  await expect(dialog.getByRole("button", { name: "Préparer l’e-mail" })).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
+  for (const [label, path] of [
+    ["Services & réalisations", "/services"],
+    ["Avis", "/avis"],
+    ["Bons plans", "/bons-plans"],
+    ["Qui sommes-nous", "/qui-sommes-nous"],
+    ["Contact", "/contact"],
+    ["Accueil", "/"],
+  ]) {
+    const link = page.getByRole("banner").getByRole("link", { name: label, exact: true });
+    await expect(link).toHaveAttribute("href", path);
+    await link.click();
+    await expect(page).toHaveURL(path);
+    await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
+  }
 });

@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { Contact } from "./actions";
+import Link from "next/link";
+import { buttonVariants } from "../ui/button";
 export default function About() {
   return (
     <section
       id="about"
-      className="bg-[url('/accueil/points.svg')] bg-center bg-no-repeat py-16 lg:pb-[78px]"
+      className="bg-[url('/accueil/points.svg')] bg-center bg-no-repeat py-10 lg:py-16 lg:pb-[78px]"
     >
       <div className="mx-auto grid w-[90%] max-w-[1113px] items-center gap-10 lg:grid-cols-[43%_49%] lg:justify-between">
         <div className="text-pine grid justify-items-start gap-[22px]">
@@ -14,22 +15,35 @@ export default function About() {
             <br />
             <em>selon vos envies !</em>
           </h2>
-          <div className="text-leaf grid gap-2.5 text-[19px] leading-[26px]">
+          <div className="text-leaf grid gap-2.5 text-base leading-[26px] md:text-[19px]">
             <p>
               Depuis 2003, Multitâche accompagne les particuliers du Grésivaudan dans leurs travaux
               de rénovation. Basés à Villard-Bonnot, nous intervenons à Brignoud, Froges, Crolles et
               Le Versoud.
             </p>
             <p>
-              Un seul interlocuteur du premier coup de fil à la remise des clés, un devis clair sous
-              48 h et des chantiers laissés propres.
+              Vous gardez le même interlocuteur du premier appel à la remise des clés. Nous vous
+              remettons un devis sous 48 h.
             </p>
           </div>
-          <Contact
-            quote
-            label="Demander un devis"
-            className="hover:bg-sage rounded-lg border-2 px-5 py-3 font-semibold"
-          />
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link
+              href="/contact"
+              className={buttonVariants({
+                variant: "outline",
+                size: "touch",
+                className: "border-2 border-pine bg-transparent hover:bg-sage",
+              })}
+            >
+              Demander un devis
+            </Link>
+            <Link
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
+              href="/qui-sommes-nous"
+            >
+              Qui sommes-nous ?
+            </Link>
+          </div>
         </div>
         <div className="mx-auto grid w-full max-w-[548px] grid-cols-2 gap-[4%]">
           <div className="grid gap-[3%] pt-[25%]">

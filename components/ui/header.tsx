@@ -1,57 +1,80 @@
 "use client";
-import { pill } from "components/ui/pill";
-import Link from "next/link";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, ArrowUpRight } from "lucide-react";
 import Logo from "./logo";
-import { Popup, Reviews } from "../homepage/actions";
+import { Button, buttonVariants } from "./button";
+import { Sheet, SheetTitle, SheetContent, SheetTrigger } from "./sheet";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { navigation as links } from "./navigation";
 export default function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const navigation = links.map(([href, label]) => (
+    <Link
+      key={href}
+      aria-current={
+        pathname === href || (pathname === "/realisations" && href === "/services")
+          ? "page"
+          : undefined
+      }
+      href={href}
+      onClick={() => setOpen(false)}
+      className="flex min-h-12 items-center justify-between gap-2 underline-offset-4 hover:underline aria-[current=page]:underline"
+    >
+      {label}
+      <ArrowUpRight className="size-5 lg:hidden" />
+    </Link>
+  ));
   return (
-    <header className="bg-sage flex min-h-[74px] flex-wrap items-center justify-between gap-2 px-[2%] py-3 max-lg:px-4">
-      <Link href="/">
-        <Logo />
-      </Link>
-      <nav
-        id="navigation"
-        aria-label="Navigation principale"
-        className={`${open ? "flex" : "hidden"} order-last w-full flex-col items-start gap-5 py-3 underline-offset-4 lg:order-none lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-[2.4vw] lg:py-0 xl:text-xl [&>a:hover]:underline [&>button:hover]:underline`}
-      >
-        <Link href="/" aria-current="page">
-          Accueil
+    <header className="bg-sage sticky top-0 z-30">
+      <div className="mx-auto flex min-h-16 w-[90%] max-w-[1512px] items-center gap-2 lg:min-h-[74px] lg:w-[96%] lg:justify-between">
+        <Link href="/" aria-label="Multitâche, accueil" className="flex min-h-11 items-center">
+          <Logo />
         </Link>
-        <a href="#renovations" onClick={() => setOpen(false)}>
-          Services & réalisations
-        </a>
-        <Reviews label="Avis" />
-        <Popup label="Bons plans" title="Les bons plans d’Antoine">
-          <p>
-            Pour préparer votre devis, prenez les mesures de la pièce et quelques photos des
-            installations existantes. Indiquez ce que vous souhaitez conserver et ce qui doit
-            changer.
-          </p>
-        </Popup>
-        <a href="#about" onClick={() => setOpen(false)}>
-          Qui sommes-nous
-        </a>
-      </nav>
-      <a
-        href="#contact"
-        onClick={() => setOpen(false)}
-        className={pill({ tone: "yellow", size: "header", className: "ml-auto lg:ml-0" })}
-      >
-        Contact
-      </a>
-      <button
-        className="p-2 lg:hidden"
-        aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-        aria-controls="navigation"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-      >
-        {open ? <X /> : <Menu />}
-      </button>
+        <nav
+          aria-label="Navigation principale"
+          className="hidden gap-6 font-normal lg:flex xl:gap-10 xl:text-xl"
+        >
+          {navigation}
+        </nav>
+        <Link
+          href="/contact"
+          className={buttonVariants({
+            variant: "sunshine",
+            className: "ml-auto min-h-11 px-4 lg:ml-0 lg:w-[121px] lg:px-6 lg:text-base",
+          })}
+        >
+          Contact
+        </Link>
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-11 lg:hidden"
+                aria-label="Ouvrir le menu"
+              />
+            }
+          >
+            <Menu className="size-6" />
+          </SheetTrigger>
+          <SheetContent className="font-outfit text-forest overflow-y-auto p-6">
+            <SheetTitle className="text-forest text-xl font-bold">Menu</SheetTitle>
+            <nav
+              aria-label="Navigation mobile"
+              className="divide-sage-border grid divide-y text-base"
+            >
+              {navigation}
+              <Link href="/contact" className="py-4" onClick={() => setOpen(false)}>
+                Contact
+              </Link>
+            </nav>
+          </SheetContent>
+        </Sheet>
+      </div>
     </header>
   );
 }

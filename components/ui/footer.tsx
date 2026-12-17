@@ -1,9 +1,9 @@
 import { email } from "../homepage/contactInfo";
 import Link from "next/link";
-import { Contact, Reviews } from "../homepage/actions";
+
 export default function Footer() {
   return (
-    <footer className="bg-sage text-olive py-12 text-sm underline-offset-4 lg:min-h-[342px] [&_a:hover]:underline [&_nav>button:hover]:underline">
+    <footer className="bg-sage text-forest py-12 text-sm underline-offset-4 lg:min-h-[342px] [&_a:hover]:underline">
       <div className="mx-auto grid w-[90%] max-w-[1113px] gap-8 md:grid-cols-3">
         <div>
           <h2 className="text-forest mb-3 text-base font-bold">Multitâche</h2>
@@ -17,16 +17,19 @@ export default function Footer() {
           <br />
           <a href={`mailto:${email}`}>{email}</a>
         </div>
-        <nav aria-label="Pied de page" className="flex flex-col items-start">
+        <nav
+          aria-label="Pied de page"
+          className="flex flex-col items-start [&>a]:flex [&>a]:min-h-11 [&>a]:items-center md:[&>a]:min-h-6"
+        >
           <h2 className="text-forest mb-3 text-base font-bold">Navigation</h2>
-          <a href="#renovations">Nos services</a>
-          <Reviews label="Avis clients" />
-          <Contact quote label="Demande de devis" className="hover:underline" />
-          <a href="#contact">Contact</a>
-          <Link href="/keystatic">Espace admin</Link>
+          <Link href="/services">Nos services</Link>
+          <Link href="/realisations">Nos réalisations</Link>
+          <Link href="/avis">Avis clients</Link>
+          <Link href="/contact">Contact</Link>
+          {process.env.NODE_ENV === "development" && <Link href="/keystatic">Espace admin</Link>}
         </nav>
       </div>
-      <p className="mt-16 text-center text-xs">
+      <p className="mt-8 text-center text-xs">
         © 2026 Multitâche — Entreprise de rénovation tous corps d’état
       </p>
     </footer>

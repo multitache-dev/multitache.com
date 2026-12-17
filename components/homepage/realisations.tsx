@@ -1,3 +1,8 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { ProjectCard } from "@/components/catalogue/projects";
+
+// Exemples de la maquette, en attendant les fiches définitives du catalogue.
 const projects = [
   [
     "Cuisine ouverte — Brignoud",
@@ -17,19 +22,33 @@ const projects = [
 ] as const;
 export default function Realisations() {
   return (
-    <section id="realisations" className="mx-auto w-[90%] max-w-[1113px] pt-11 pb-20">
-      <div className="bg-sage shadow-projects rounded-[32px] p-6 lg:min-h-[526px] lg:p-10">
-        <h2 className="text-3xl font-bold md:text-[32px]">Nos dernières réalisations</h2>
-        <p className="text-olive mt-1">Trois chantiers récents, expliqués en deux lignes.</p>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+    <section className="mx-auto w-[90%] max-w-[1113px] py-8 lg:pt-11 lg:pb-20">
+      <div className="bg-sage shadow-projects rounded-[32px] p-5 sm:p-7 lg:min-h-[526px] lg:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-3xl font-bold md:text-[32px]">Nos dernières réalisations</h2>
+            <p className="text-pine mt-1">Trois chantiers dans le Grésivaudan.</p>
+          </div>
+          <Link
+            className="flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4"
+            href="/realisations"
+          >
+            Toutes nos réalisations <ArrowRight className="size-4" />
+          </Link>
+        </div>
+        <div className="mt-6 grid gap-7 md:mt-8 md:grid-cols-3 md:gap-6">
           {projects.map(([title, description, crop]) => (
-            <article key={title}>
-              <div
-                className={`aspect-[328/245] rounded-[29px] bg-[url('/accueil/photos.png')] bg-no-repeat ${crop}`}
-              />
-              <h3 className="mt-4 font-bold">{title}</h3>
-              <p className="text-olive mt-2 text-[15px]">{description}</p>
-            </article>
+            <ProjectCard
+              key={title}
+              title={title}
+              description={description}
+              href="/realisations"
+              photo={
+                <div
+                  className={`absolute inset-0 bg-[url('/accueil/photos.png')] bg-no-repeat ${crop}`}
+                />
+              }
+            />
           ))}
         </div>
       </div>

@@ -1,6 +1,6 @@
-import { pill } from "components/ui/pill";
+import Link from "next/link";
+import { buttonVariants } from "../ui/button";
 import Logo from "../ui/logo";
-import { Contact, Reviews } from "./actions";
 
 export default function Hero() {
   return (
@@ -17,18 +17,37 @@ export default function Hero() {
         rénovation.
       </p>
       <div className="mt-10 flex flex-wrap justify-center gap-3 md:mt-[85px]">
-        <Contact
-          quote
-          label="Demander un devis gratuit"
-          className={pill({ tone: "yellow", size: "hero", className: "md:w-[247px]" })}
-        />
-        <a href="#contact" className={pill({ size: "hero", className: "md:w-[165px]" })}>
+        <Link
+          href="/contact"
+          className={buttonVariants({
+            variant: "sunshine",
+            size: "touch",
+            className: "w-full max-w-[260px] md:min-h-[60px] md:w-[247px]",
+          })}
+        >
+          Demander un devis gratuit
+        </Link>
+        <Link
+          href="/contact"
+          className={buttonVariants({
+            variant: "ocean",
+            size: "touch",
+            className: "w-full max-w-[260px] md:min-h-[60px] md:w-[165px]",
+          })}
+        >
           Nous contacter
-        </a>
-        <Reviews
-          label="Laisser un avis"
-          className={pill({ tone: "white", size: "hero", className: "md:w-[161px]" })}
-        />
+        </Link>
+        <Link
+          href="/avis"
+          className={buttonVariants({
+            variant: "ghost",
+            size: "touch",
+            className:
+              "w-full max-w-[260px] rounded-full bg-white text-brand-blue md:min-h-[60px] md:w-[161px]",
+          })}
+        >
+          Laisser un avis
+        </Link>
       </div>
     </section>
   );
