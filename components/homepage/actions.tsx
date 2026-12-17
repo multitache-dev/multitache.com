@@ -1,7 +1,11 @@
 "use client";
+import { pill } from "components/ui/pill";
 import { useRef, type ReactNode } from "react";
 
 import { email } from "./contactInfo";
+
+const fieldClass =
+  "mt-1 block w-full rounded-[8px] border border-olive p-2 focus:outline-brand-blue";
 
 export function Popup({
   label,
@@ -27,7 +31,7 @@ export function Popup({
       <dialog
         ref={dialog}
         aria-label={title}
-        className="fixed m-auto w-[min(92vw,480px)] rounded-3xl bg-white p-7 text-left text-base font-normal text-[#334029] shadow-xl backdrop:bg-black/50"
+        className="text-forest fixed m-auto w-[min(92vw,480px)] rounded-3xl bg-white p-7 text-left text-base font-normal shadow-xl backdrop:bg-black/50"
       >
         <form method="dialog" className="float-right">
           <button aria-label="Fermer" className="px-2 text-2xl">
@@ -54,7 +58,10 @@ export function Reviews({ label, className }: { label: string; className?: strin
       <p>
         Vous nous avez confié des travaux ? Partagez votre expérience avec notre équipe par e-mail.
       </p>
-      <a className="pill blue mt-5" href={`mailto:${email}?subject=Avis%20sur%20mon%20chantier`}>
+      <a
+        className={pill({ className: "mt-5" })}
+        href={`mailto:${email}?subject=Avis%20sur%20mon%20chantier`}
+      >
         Écrire à Multitâche
       </a>
     </Popup>
@@ -88,22 +95,22 @@ export function Contact({
       >
         <label>
           Nom
-          <input required name="name" autoComplete="name" />
+          <input className={fieldClass} required name="name" autoComplete="name" />
         </label>
         <label>
           Commune du chantier
-          <input required name="city" autoComplete="address-level2" />
+          <input className={fieldClass} required name="city" autoComplete="address-level2" />
         </label>
         <label>
           Téléphone (facultatif)
-          <input type="tel" name="phone" autoComplete="tel" />
+          <input className={fieldClass} type="tel" name="phone" autoComplete="tel" />
         </label>
         <label>
           Votre projet
-          <textarea required name="message" rows={4} maxLength={1000} />
+          <textarea className={fieldClass} required name="message" rows={4} maxLength={1000} />
         </label>
         <p className="text-sm">Votre messagerie s’ouvrira pour envoyer votre demande à {email}.</p>
-        <button className="pill blue">Préparer l’e-mail</button>
+        <button className={pill()}>Préparer l’e-mail</button>
       </form>
     </Popup>
   );

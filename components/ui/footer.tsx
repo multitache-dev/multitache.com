@@ -3,22 +3,22 @@ import Link from "next/link";
 import { Contact, Reviews } from "../homepage/actions";
 export default function Footer() {
   return (
-    <footer className="bg-[#bbcda8] py-12 text-sm lg:min-h-[342px]">
-      <div className="wrap grid gap-8 md:grid-cols-3">
+    <footer className="bg-sage text-olive py-12 text-sm underline-offset-4 lg:min-h-[342px] [&_a:hover]:underline [&_nav>button:hover]:underline">
+      <div className="mx-auto grid w-[90%] max-w-[1113px] gap-8 md:grid-cols-3">
         <div>
-          <h2>Multitâche</h2>
+          <h2 className="text-forest mb-3 text-base font-bold">Multitâche</h2>
           <p className="max-w-[310px]">
             Plomberie, électricité, peinture et climatisation à Villard-Bonnot et dans tout le
             Grésivaudan.
           </p>
         </div>
         <div>
-          <h2>Contact</h2>Villard-Bonnot (38190)
+          <h2 className="text-forest mb-3 text-base font-bold">Contact</h2>Villard-Bonnot (38190)
           <br />
           <a href={`mailto:${email}`}>{email}</a>
         </div>
         <nav aria-label="Pied de page" className="flex flex-col items-start">
-          <h2>Navigation</h2>
+          <h2 className="text-forest mb-3 text-base font-bold">Navigation</h2>
           <a href="#renovations">Nos services</a>
           <Reviews label="Avis clients" />
           <Contact quote label="Demande de devis" className="hover:underline" />

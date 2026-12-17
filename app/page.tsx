@@ -9,11 +9,10 @@ import Realisations from "components/homepage/realisations";
 import HowItWorks from "components/homepage/howItWorks";
 import ContactCta from "components/homepage/contactCta";
 import Footer from "components/ui/footer";
-import "./home.css";
 
 export default function Homepage() {
   return (
-    <div className="home">
+    <div className="font-outfit text-forest bg-white leading-[1.3] [&_button]:cursor-pointer">
       <Header />
       <main>
         <Hero />

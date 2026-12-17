@@ -7,7 +7,9 @@ export default function Logo({ large = false }: { large?: boolean }) {
       alt="Multitâche"
       width={large ? 365 : 180}
       height={large ? 77 : 38}
-      className="mx-auto object-cover"
+      className={
+        large ? "mx-auto object-cover" : "mx-auto object-cover max-md:w-[clamp(110px,38vw,180px)]"
+      }
       priority
     />
   );
