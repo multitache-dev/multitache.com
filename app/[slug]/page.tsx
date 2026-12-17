@@ -16,8 +16,7 @@ export default async function Post(props: { params: Promise<{ slug: string }> })
 
   const errors = Markdoc.validate(node, markdocConfig);
   if (errors.length) {
-    console.error(errors);
-    throw new Error("Invalid content");
+    throw new Error(`Invalid content for ${slug}`, { cause: errors });
   }
 
   const renderable = Markdoc.transform(node, markdocConfig);

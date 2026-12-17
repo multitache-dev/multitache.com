@@ -22,7 +22,7 @@ jobs:
         run: pnpm lint
 
       - name: Check Formatting
-        run: pnpm format --check
+        run: pnpm format:check
 
   typescriptChecker:
     name: 🟦 TypeScript Checker
@@ -36,7 +36,17 @@ jobs:
         uses: ./.github/actions/setup-pnpm
 
       - name: Run Typescript checker
-        run: pnpm tsc --noEmit
+        run: pnpm typecheck
+
+  unit:
+    name: Vitest
+    if: github.event.pull_request.draft == false
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pnpm
+      - run: pnpm test
 
   tests:
     name: 🔬 Playwright Tests
@@ -53,4 +63,4 @@ jobs:
         run: pnpm exec playwright install --with-deps
 
       - name: Run Playwright tests
-        run: pnpm exec playwright test
+        run: pnpm test:e2e

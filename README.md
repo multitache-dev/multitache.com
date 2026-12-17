@@ -6,20 +6,21 @@
 
 ## Stack technique
 
-| Couche        | Technologie                                                          |
-| ------------- | -------------------------------------------------------------------- |
-| Framework     | [Next.js 16](https://nextjs.org/) (App Router, React 19, RSC)        |
-| Langage       | TypeScript 7                                                         |
-| Styling       | Tailwind CSS 4 (via PostCSS)                                         |
-| Composants UI | [shadcn/ui](https://ui.shadcn.com/) (style `base-nova`, Base UI)     |
-| Icônes        | Lucide React                                                         |
-| CMS           | [Keystatic](https://keystatic.com/) (stockage local, format Markdoc) |
-| Rendu contenu | Markdoc                                                              |
-| Tests E2E     | Playwright (Chromium, Firefox, WebKit)                               |
-| Linter        | Oxlint                                                               |
-| Formatter     | Oxfmt                                                                |
-| Package mgr   | pnpm (workspace)                                                     |
-| CI            | GitHub Actions (lint, type-check, tests Playwright)                  |
+| Couche          | Technologie                                                          |
+| --------------- | -------------------------------------------------------------------- |
+| Framework       | [Next.js 16](https://nextjs.org/) (App Router, React 19, RSC)        |
+| Langage         | TypeScript 7                                                         |
+| Styling         | Tailwind CSS 4 (via PostCSS)                                         |
+| Composants UI   | [shadcn/ui](https://ui.shadcn.com/) (style `base-nova`, Base UI)     |
+| Icônes          | Lucide React                                                         |
+| CMS             | [Keystatic](https://keystatic.com/) (stockage local, format Markdoc) |
+| Rendu contenu   | Markdoc                                                              |
+| Tests unitaires | Vitest                                                               |
+| Tests E2E       | Playwright (Chromium, Firefox, WebKit)                               |
+| Linter          | Oxlint                                                               |
+| Formatter       | Oxfmt                                                                |
+| Package mgr     | pnpm (workspace)                                                     |
+| CI              | GitHub Actions (lint, formatage, TypeScript, Vitest, Playwright)     |
 
 ## Architecture du site
 
@@ -90,22 +91,29 @@ Le site est disponible sur **http://localhost:3000**.
 
 ## Scripts disponibles
 
-| Commande      | Description                         |
-| ------------- | ----------------------------------- |
-| `pnpm dev`    | Serveur de développement Next.js    |
-| `pnpm build`  | Build de production                 |
-| `pnpm start`  | Serveur de production (après build) |
-| `pnpm lint`   | Lancer Oxlint                       |
-| `pnpm format` | Formater le code avec Oxfmt         |
+| Commande            | Description                                                    |
+| ------------------- | -------------------------------------------------------------- |
+| `pnpm dev`          | Serveur de développement Next.js                               |
+| `pnpm build`        | Build de production                                            |
+| `pnpm start`        | Serveur de production (après build)                            |
+| `pnpm lint`         | Lancer Oxlint                                                  |
+| `pnpm format`       | Formater le code avec Oxfmt                                    |
+| `pnpm format:check` | Vérifier le formatage sans modifier les fichiers               |
+| `pnpm typecheck`    | Générer les types Next.js et vérifier le typage TypeScript     |
+| `pnpm test`         | Lancer les tests unitaires Vitest                              |
+| `pnpm test:watch`   | Relancer Vitest à chaque modification                          |
+| `pnpm check`        | Lancer le lint, le contrôle du formatage, TypeScript et Vitest |
 
 ## Tests
+
+Placez les tests unitaires à côté du code dans des fichiers `*.test.ts` ou `*.test.tsx`. Les tests de bout en bout restent dans `tests/` avec le suffixe `.spec.ts`.
 
 ```bash
 # Installer les navigateurs Playwright (première fois)
 pnpm exec playwright install --with-deps
 
 # Lancer les tests E2E
-pnpm exec playwright test
+pnpm test:e2e
 ```
 
 Les tests tournent sur Chromium, Firefox et WebKit. En CI, le build est effectué automatiquement avant l'exécution des tests.

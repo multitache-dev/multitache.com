@@ -20,3 +20,4 @@ tsconfig.tsbuildinfo
 
 # Tests
 test-results/
+playwright-report/
